@@ -1,0 +1,60 @@
+{
+  "name": "judiciales-laborales",
+  "version": "1.0.0",
+  "description": "Consulta automática de expedientes judiciales laborales - Portal PJF",
+  "main": "main.js",
+  "author": "Radiomovil DIPSA",
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux"
+  },
+  "dependencies": {
+    "dotenv": "^16.0.0",
+    "playwright": "^1.40.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "build": {
+    "appId": "com.radiomovil.judicialeslaborales",
+    "productName": "Judiciales Laborales",
+    "copyright": "Radiomovil DIPSA",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "assets/**/*",
+      ".env",
+      "node_modules/**/*",
+      "!node_modules/playwright/.local-browsers/**/*"
+    ],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.png"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Judiciales Laborales",
+      "deleteAppDataOnUninstall": true
+    }
+  }
+}

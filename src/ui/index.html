@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>Judiciales Laborales</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="header-brand">
+          <span class="header-icon">⚖️</span>
+          <div>
+            <h1 class="header-title">Judiciales Laborales</h1>
+            <p class="header-sub">Consulta automática · Portal PJF · Tribunales Laborales</p>
+          </div>
+        </div>
+        <span class="header-version" id="appVersion"></span>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="main">
+
+      <!-- Paso 1: Cargar Excel -->
+      <section class="card" id="cardCargar">
+        <div class="card-header">
+          <span class="step-badge">1</span>
+          <h2>Cargar Excel de expedientes</h2>
+        </div>
+        <p class="card-desc">Selecciona el archivo Excel con la hoja <strong>PORTAL</strong> que contiene los expedientes a consultar.</p>
+        <div class="file-row">
+          <button id="btnCargar" class="btn btn-primary">
+            <span>📂</span> Seleccionar archivo
+          </button>
+          <div class="file-info" id="fileInfo">
+            <span class="file-name" id="fileName">Ningún archivo seleccionado</span>
+            <span class="file-count" id="fileCount"></span>
+          </div>
+        </div>
+        <!-- Tabla de expedientes cargados -->
+        <div id="tablaWrap" class="tabla-wrap hidden">
+          <p class="tabla-label">Expedientes cargados:</p>
+          <div class="tabla-scroll">
+            <table class="tabla" id="tablaExpedientes">
+              <thead>
+                <tr><th>#</th><th>Expediente</th><th>Autoridad</th><th>Ciudad</th></tr>
+              </thead>
+              <tbody id="tablaBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Paso 2: Ejecutar -->
+      <section class="card" id="cardEjecutar">
+        <div class="card-header">
+          <span class="step-badge">2</span>
+          <h2>Consultar expedientes</h2>
+        </div>
+        <p class="card-desc">El sistema se conectará al portal PJF, consultará cada expediente y actualizará el Excel con las publicaciones del día de hoy.</p>
+
+        <!-- Barra de progreso -->
+        <div class="progress-wrap">
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+          </div>
+          <p class="progress-text" id="progressText">En espera</p>
+        </div>
+
+        <!-- Contadores -->
+        <div class="counters" id="counters">
+          <div class="counter">
+            <span class="counter-num" id="cntProcesados">0</span>
+            <span class="counter-label">Procesados</span>
+          </div>
+          <div class="counter counter-green">
+            <span class="counter-num" id="cntActualizados">0</span>
+            <span class="counter-label">Con publicaciones</span>
+          </div>
+          <div class="counter counter-red">
+            <span class="counter-num" id="cntErrores">0</span>
+            <span class="counter-label">Errores</span>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="btnEjecutar" class="btn btn-success" disabled>
+            <span>▶</span> Iniciar consulta
+          </button>
+          <button id="btnCancelar" class="btn btn-danger hidden">
+            <span>■</span> Cancelar
+          </button>
+        </div>
+      </section>
+
+      <!-- Paso 3: Resultado -->
+      <section class="card" id="cardResultado">
+        <div class="card-header">
+          <span class="step-badge">3</span>
+          <h2>Descargar resultado</h2>
+        </div>
+        <p class="card-desc">El Excel actualizado se guarda automáticamente junto al archivo original. Usa los botones para guardarlo en otra ubicación o abrirlo en el explorador.</p>
+        <div class="btn-row">
+          <button id="btnGuardarComo" class="btn btn-primary" disabled>
+            <span>💾</span> Guardar como...
+          </button>
+          <button id="btnAbrirCarpeta" class="btn btn-secondary" disabled>
+            <span>📁</span> Abrir carpeta
+          </button>
+        </div>
+        <p class="result-path" id="resultPath"></p>
+      </section>
+
+      <!-- Log -->
+      <section class="card card-log">
+        <div class="card-header log-header">
+          <h2>Registro de actividad</h2>
+          <button id="btnLimpiarLog" class="btn-link">Limpiar</button>
+        </div>
+        <div class="log-container" id="logContainer"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
